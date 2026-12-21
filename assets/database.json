@@ -1,1 +1,220 @@
-{}
+{
+  "controler": {
+    "name": "CYBER SH WIFI ZONE",
+    "version": "1.0.0",
+    "admin": "SH TASRIF",
+    "contact": "shtasrif_bot.t.me"
+  },
+  "users": {
+    "CSH-F875340D5020": {
+      "name": "SH TASRIF",
+      "uniqueid": "CSH-F875340D5020",
+      "validity": "Lifetime",
+      "status": "active",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_01": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_02": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_03": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_04": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_05": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_06": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_07": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_08": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_09": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_10": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_11": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_12": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_13": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_14": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_15": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_16": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_17": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_18": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_19": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    },
+    "user_20": {
+      "name": "",
+      "uniqueid": "",
+      "validity": "",
+      "status": "",
+      "active": true,
+      "phone": "",
+      "zone": "",
+      "note": ""
+    }
+  }
+}
