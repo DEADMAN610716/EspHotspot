@@ -1,10 +1,11 @@
 {
   "controler": {
-    "name": "CYBER SH WIFI ZONE",
-    "version": "1.0.0",
-    "admin": "SH TASRIF",
-    "contact": "shtasrif_bot.t.me"
-  },
+  "name": "CYBER SH WIFI ZONE",
+  "version": "1.0.1",
+  "admin": "SH TASRIF",
+  "contact": "shtasrif_bot.t.me",
+  "update_url": "https://github.com/cybershbd/EspHotspot/releases"
+},
   "users": {
     "CSH-F875340D5020": {
       "name": "SH TASRIF",
