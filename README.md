@@ -129,7 +129,7 @@ If you downloaded pre-compiled **`.bin`** firmware file(s), you do **not** need 
 
 1. **Method 1 — Browser Web Flasher (Zero Software Install):**
    - Install **WCH CH341SER** driver on Windows if the COM port does not show up, and connect ESP32 with a **USB data cable**.
-   - Open **Google Chrome** or **Microsoft Edge** and go to: **`https://espressif.github.io/esptool-js/`**
+   - Open **Google Chrome** or **Microsoft Edge** and go to: **`[https://espressif.github.io/esptool-js/](https://esptool.spacehuhn.com/)`**
    - Select Baudrate **`460800`** *(or `115200`)* → Click **`Connect`** → pick your ESP32 COM/tty port.
    - Enter **Flash Address** (`0x0` for merged `.bin`, or `0x1000` / `0x8000` / `0x10000` for split files), choose your `.bin` file(s), and click **`Program`**.
    - *(If it waits on `Connecting...`, hold the ESP32 **`BOOT`** button for 1–2 seconds.)*
