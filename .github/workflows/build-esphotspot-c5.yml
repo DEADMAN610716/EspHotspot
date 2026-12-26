@@ -22,15 +22,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Detect project framework
+      - name: Inspect repository layout
         id: detect
         shell: bash
         run: |
           ls -la
-          if [ -f "CMakeLists.txt" ]; then
-            echo "framework=idf" >> "$GITHUB_OUTPUT"
-          elif [ -f "platformio.ini" ]; then
+          find . -maxdepth 3 \( -name "CMakeLists.txt" -o -name "platformio.ini" -o -name "*.ino" \)
+          IDF_FILE=$(find . -maxdepth 3 -name "CMakeLists.txt" | head -n 1)
+          PIO_FILE=$(find . -maxdepth 3 -name "platformio.ini" | head -n 1)
+          if [ -n "$PIO_FILE" ]; then
             echo "framework=pio" >> "$GITHUB_OUTPUT"
+            echo "project_dir=$(dirname "$PIO_FILE")" >> "$GITHUB_OUTPUT"
+          elif [ -n "$IDF_FILE" ]; then
+            echo "framework=idf" >> "$GITHUB_OUTPUT"
+            echo "project_dir=$(dirname "$IDF_FILE")" >> "$GITHUB_OUTPUT"
           else
             echo "framework=unknown" >> "$GITHUB_OUTPUT"
           fi
@@ -41,6 +46,7 @@ jobs:
         with:
           target: esp32c5
           command: |
+            cd "${{ steps.detect.outputs.project_dir }}"
             idf.py set-target esp32c5
             if [ -f "sdkconfig.defaults" ]; then
               grep -q "CONFIG_ESPTOOLPY_FLASHSIZE_4MB" sdkconfig.defaults || echo "CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y" >> sdkconfig.defaults
@@ -52,13 +58,14 @@ jobs:
         shell: bash
         run: |
           python3 -m pip install --upgrade pip platformio
+          cd "${{ steps.detect.outputs.project_dir }}"
           pio run -e esp32c5 || pio run
 
-      - name: Fail clearly if no supported build system is found
+      - name: Report unsupported layout
         if: steps.detect.outputs.framework == 'unknown'
         shell: bash
         run: |
-          echo "No CMakeLists.txt or platformio.ini at repo root. Check subfolder layout or Arduino .ino files."
+          echo "No CMakeLists.txt or platformio.ini found within depth 3. If only .ino files exist, port the sketch before CI can build ESP32-C5."
           exit 1
 
       - name: Upload firmware artifacts
@@ -68,7 +75,7 @@ jobs:
           name: esphotspot-esp32c5-4mb-bins
           if-no-files-found: ignore
           path: |
-            build/*.bin
-            build/bootloader/*.bin
-            build/partition_table/*.bin
-            .pio/build/**/*.bin
+            **/build/*.bin
+            **/build/bootloader/*.bin
+            **/build/partition_table/*.bin
+            **/.pio/build/**/*.bin
