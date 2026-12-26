@@ -1,0 +1,73 @@
+name: Build EspHotspot for ESP32-C5 (4MB)
+
+on:
+  workflow_dispatch:
+    inputs:
+      flash_size:
+        description: "Flash size in MB"
+        required: true
+        default: "4MB"
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - ".github/workflows/build-esphotspot-c5.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-c5:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect project framework
+        id: detect
+        shell: bash
+        run: |
+          if [ -f "CMakeLists.txt" ]; then
+            echo "framework=idf" >> "$GITHUB_OUTPUT"
+          elif [ -f "platformio.ini" ]; then
+            echo "framework=pio" >> "$GITHUB_OUTPUT"
+          else
+            echo "framework=unknown" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build with ESP-IDF (esp32c5)
+        if: steps.detect.outputs.framework == 'idf'
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          target: esp32c5
+          command: |
+            idf.py set-target esp32c5
+            if [ -f "sdkconfig.defaults" ]; then
+              grep -q "CONFIG_ESPTOOLPY_FLASHSIZE_4MB" sdkconfig.defaults || echo "CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y" >> sdkconfig.defaults
+            fi
+            idf.py build
+
+      - name: Build with PlatformIO (esp32c5)
+        if: steps.detect.outputs.framework == 'pio'
+        shell: bash
+        run: |
+          python3 -m pip install --upgrade pip platformio
+          pio run -e esp32c5 || pio run
+
+      - name: Fail clearly if no supported build system is found
+        if: steps.detect.outputs.framework == 'unknown'
+        shell: bash
+        run: |
+          echo "No CMakeLists.txt or platformio.ini found at repo root. Check if EspHotspot uses Arduino sketches requiring a custom port."
+          exit 1
+
+      - name: Upload firmware artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esphotspot-esp32c5-4mb-bins
+          if-no-files-found: ignore
+          path: |
+            build/*.bin
+            build/bootloader/*.bin
+            build/partition_table/*.bin
+            .pio/build/**/*.bin
