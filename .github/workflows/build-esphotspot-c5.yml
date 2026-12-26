@@ -20,12 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Detect project framework
         id: detect
         shell: bash
         run: |
+          ls -la
           if [ -f "CMakeLists.txt" ]; then
             echo "framework=idf" >> "$GITHUB_OUTPUT"
           elif [ -f "platformio.ini" ]; then
@@ -57,12 +58,12 @@ jobs:
         if: steps.detect.outputs.framework == 'unknown'
         shell: bash
         run: |
-          echo "No CMakeLists.txt or platformio.ini found at repo root. Check if EspHotspot uses Arduino sketches requiring a custom port."
+          echo "No CMakeLists.txt or platformio.ini at repo root. Check subfolder layout or Arduino .ino files."
           exit 1
 
       - name: Upload firmware artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: esphotspot-esp32c5-4mb-bins
           if-no-files-found: ignore
